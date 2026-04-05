@@ -1,0 +1,140 @@
+---
+title: Core Features of FeedFlow
+description: Explore FeedFlow's essential tools for optimizing and distributing product catalogs across ad platforms.
+---
+
+## Overview
+
+FeedFlow provides powerful tools to streamline your product feed management. You connect your e-commerce platform once, and FeedFlow handles optimization, categorization, and distribution to multiple ad channels like Google Shopping, Meta Ads, Pinterest, and TikTok. Key features include multi-categorization, feed optimization with title editing, automated quality score enhancements, and an intuitive visual interface.
+
+<Columns cols={2}>
+  <Card title="Multi-Categorization" icon="layers" href="#multi-categorization">
+    Assign products to multiple categories across platforms for better targeting.
+  </Card>
+  <Card title="Feed Optimization" icon="edit-3" href="#feed-optimization">
+    Automatically rewrite titles and attributes to boost performance.
+  </Card>
+  <Card title="Quality Score Automation" icon="trending-up" href="#quality-score">
+    Improve feed quality scores without manual intervention.
+  </Card>
+  <Card title="Visual Interface" icon="monitor" href="#visual-interface">
+    Configure everything through a drag-and-drop dashboard.
+  </Card>
+</Columns>
+
+## Multi-Categorization for Products
+
+Multi-categorization lets you map products to different category trees for each platform. For example, a t-shirt can belong to `Clothing > Tops` for Google Shopping and `Fashion > Apparel` for Pinterest.
+
+<Steps>
+  <Step title="Connect E-commerce" icon="shopping-cart">
+    Link your store via the dashboard at `https://dashboard.feed-flow.app/integrations`.
+
+    <Callout kind="info">
+      Supported platforms include Nuvemshop, Shopify, and WooCommerce.
+    </Callout>
+  </Step>
+  <Step title="Assign Categories" icon="list">
+    Select products and drag them to platform-specific categories.
+  </Step>
+  <Step title="Validate Mapping" icon="check-circle">
+    Preview mappings to ensure accuracy before publishing.
+  </Step>
+</Steps>
+
+```mermaid
+graph LR
+    A[E-commerce Store] --> B[FeedFlow Dashboard]
+    B --> C[Google Categories]
+    B --> D[Meta Categories]
+    B --> E[Pinterest Categories]
+    C --> F[Publish Feed]
+    D --> F
+    E --> F
+```
+
+## Feed Optimization and Title Editing
+
+Optimize product titles and descriptions to match platform guidelines. FeedFlow uses rules to append keywords like brand or material, improving click-through rates.
+
+<Tabs>
+  <Tab title="Before Optimization" icon="x-circle">
+    ```xml
+    <item>
+      <title>Blue T-Shirt</title>
+      <description>Cotton shirt</description>
+    </item>
+    ```
+  </Tab>
+  <Tab title="After Optimization" icon="check-circle">
+    ```xml
+    <item>
+      <title>Blue Cotton T-Shirt | Size M | BrandX</title>
+      <description>Comfortable 100% cotton blue t-shirt, perfect for casual wear.</description>
+    </item>
+    ```
+  </Tab>
+</Tabs>
+
+<CodeGroup tabs="Rule Config,JSON Rules">
+  ```javascript
+  // Dashboard rule example
+  const titleRule = {
+    append: ["{brand}", "{material}"],
+    maxLength: 150
+  };
+  ```
+  ```json
+  {
+    "rules": {
+      "title": {
+        "prepend": "{color}",
+        "append": ["{size}", "| Free Shipping"]
+      }
+    }
+  }
+  ```
+</CodeGroup>
+
+## Automated Quality Score Improvements
+
+FeedFlow monitors your feeds and automatically fixes common issues like missing attributes or disapprovals. Target scores above `90/100` effortlessly.
+
+<Expandable title="How Automation Works" default-open="true">
+  FeedFlow scans feeds daily, identifies low-score products, and applies fixes like adding GTINs or images. You receive notifications via dashboard.
+
+  | Issue | Fix Applied | Impact |
+  |-------|-------------|--------|
+  | Missing GTIN | Auto-generate from SKU | +15 points |
+  | Poor Titles | Keyword optimization | +20 points |
+  | Image Quality | Upscale & validate | +10 points |
+</Expandable>
+
+<Callout kind="tip">
+  Enable auto-publish to keep feeds live with zero downtime during optimizations.
+</Callout>
+
+## Visual Configuration Interface
+
+The drag-and-drop interface makes setup intuitive—no code required.
+
+<Steps>
+  <Step title="Access Dashboard" icon="monitor">
+    Log in at `https://dashboard.feed-flow.app`.
+  </Step>
+  <Step title="Build Rules Visually" icon="sliders">
+    Use the rule builder to set conditions like `{price > 50}` for premium tags.
+  </Step>
+  <Step title="Preview & Deploy" icon="eye">
+    Test changes on a staging feed before going live.
+  </Step>
+</Steps>
+
+<Columns cols={2}>
+  <Card title="Next: Quickstart" icon="book-open" href="/quickstart">
+    Set up your first feed in minutes.
+  </Card>
+  <Card title="API Reference" icon="code" href="/api-reference">
+    Advanced integrations for custom workflows.
+  </Card>
+</Columns>

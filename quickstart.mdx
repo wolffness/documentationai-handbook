@@ -1,0 +1,137 @@
+---
+title: Getting Started with FeedFlow
+description: Set up your FeedFlow account, connect your e-commerce platform, and launch your first product feed in under 5 minutes.
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+
+<Callout kind="info">
+- An active e-commerce store on a supported platform like Nuvemshop.
+- Admin access to your store's dashboard.
+- A FeedFlow account (free trial available).
+</Callout>
+
+## Step 1: Create and Access Your Account
+
+Sign up quickly to get started.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit [https://feed-flow.app](https://feed-flow.app) and click **Entrar na lista de espera** or **Sign Up**.
+    
+    Fill in your email and create a password. Verify your email to activate.
+  </Step>
+  
+  <Step title="Log In" icon="log-in">
+    Go to [https://feed-flow.app/dashboard/](https://feed-flow.app/dashboard/) and log in with your credentials.
+    
+    You'll land on the dashboard showing **Produtos**, **Variações**, and **Quality Score**.
+  </Step>
+</Steps>
+
+## Step 2: Connect Your E-commerce Store
+
+FeedFlow supports Nuvemshop and more platforms coming soon.
+
+<Tabs>
+  <Tab title="Nuvemshop" icon="shopping-cart">
+    <Steps>
+      <Step title="Get API Credentials" icon="key">
+        In your Nuvemshop admin, navigate to **Integrações** > **APIs**.
+        
+        Generate a new API key and note the `API_KEY` and `API_SECRET`.
+      </Step>
+      
+      <Step title="Connect in FeedFlow" icon="link">
+        In FeedFlow dashboard, click **Connect Store** > **Nuvemshop**.
+        
+        Paste your `API_KEY` and `API_SECRET`. Click **Connect**.
+        
+        <Callout kind="success">
+          Your store syncs automatically—see **1.247 Produtos** and **5.832 Variações** update.
+        </Callout>
+      </Step>
+    </Steps>
+  </Tab>
+  
+  <Tab title="Coming Soon (Tray, VTEX)" icon="clock">
+    Join the waitlist for Tray, VTEX, Shopify, WooCommerce, and Loja Integrada.
+    
+    <Image
+      src="https://feed-flow.app/logos/tray.svg"
+      alt="Tray logo"
+      width="200"
+      height="60"
+    />
+  </Tab>
+</Tabs>
+
+## Step 3: Configure and Generate Your Feed
+
+Set up basic optimization for channels.
+
+<Steps>
+  <Step title="Basic Configuration" icon="settings">
+    In the dashboard, select **Feeds** > **New Feed**.
+    
+    Choose channels: Google Shopping, Meta Ads, Pinterest Ads, TikTok Ads.
+    
+    Enable auto-optimization for **91/100 Quality Score**.
+  </Step>
+  
+  <Step title="Generate Feed URL" icon="link">
+    Click **Generate**. Copy the feed URL:
+    
+````xml
+https://feed-flow.app/feeds/your-store-google-shopping.xml
+````
+    
+    Paste into Google Merchant Center, Meta Ads Manager, etc.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="Google Shopping,Meta Ads,Pinterest">
+````xml
+https://feed-flow.app/feeds/your-store-google-shopping.xml
+````
+````xml
+https://feed-flow.app/feeds/your-store-meta-ads.xml
+````
+````xml
+https://feed-flow.app/feeds/your-store-pinterest.xml
+````
+</CodeGroup>
+
+## Next Steps
+
+Explore more features.
+
+<Columns cols={2}>
+  <Card title="Advanced Optimization" icon="zap" href="/optimization">
+    Boost your `Quality Score` beyond `91/100` with custom rules.
+  </Card>
+  
+  <Card title="Channel Setup" icon="share-2" href="/channels">
+    Detailed guides for Google Shopping, Meta Ads, and more.
+  </Card>
+  
+  <Card title="Troubleshooting" icon="help-circle" href="/troubleshooting">
+    Common issues and fixes for feed sync.
+  </Card>
+  
+  <Card title="Pricing Plans" icon="credit-card" href="/pricing">
+    Upgrade for unlimited products and priority support.
+  </Card>
+</Columns>
+
+<Expandable title="Need Help?" default-open="false">
+  Check your **Quality Score** and platform status on the dashboard. Feeds update automatically.
+  
+  Contact support via the dashboard if sync fails.
+</Expandable>
+
+<Callout kind="tip">
+  You're live! Your products now reach Google Shopping, Meta Ads, Pinterest, and TikTok in under 5 minutes.
+</Callout>

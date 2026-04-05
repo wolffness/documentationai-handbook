@@ -1,0 +1,152 @@
+---
+title: Integrations with E-commerce and Ad Platforms
+description: Connect FeedFlow to various e-commerce platforms and advertising channels for seamless product distribution.
+---
+
+## Overview
+
+FeedFlow integrates with popular e-commerce platforms and advertising channels to automate your product catalog distribution. You connect your store once, and FeedFlow optimizes and publishes feeds to Google Shopping, Meta Ads, Pinterest Ads, and TikTok Ads.
+
+<Callout kind="info">
+  All integrations are no-code. Simply authorize via OAuth or API key in your FeedFlow dashboard at `https://feed-flow.app/dashboard`.
+</Callout>
+
+## E-commerce Integrations
+
+Connect your store to pull product data automatically. FeedFlow currently supports Nuvemshop with more platforms coming soon.
+
+<Columns cols={3}>
+  <Card title="Nuvemshop" icon="shopping-bag" href="https://feed-flow.app/integrations/nuvemshop">
+    Sync products, variations, prices, and inventory from Nuvemshop.
+  </Card>
+  <Card title="Loja Integrada" icon="package" href="https://feed-flow.app/integrations/loja-integrada">
+    Coming soon. Full catalog sync including images and attributes.
+  </Card>
+  <Card title="Tray" icon="shopping-cart" href="https://feed-flow.app/integrations/tray">
+    Coming soon. Real-time inventory updates.
+  </Card>
+  <Card title="VTEX" icon="store" href="https://feed-flow.app/integrations/vtex">
+    Coming soon. Advanced SKU mapping.
+  </Card>
+  <Card title="Shopify" icon="github" href="https://feed-flow.app/integrations/shopify">
+    Coming soon. App integration via Shopify App Store.
+  </Card>
+  <Card title="WooCommerce" icon="wordpress" href="https://feed-flow.app/integrations/woocommerce">
+    Coming soon. Plugin-based sync.
+  </Card>
+</Columns>
+
+## Advertising Platform Integrations
+
+Publish optimized feeds directly to ad platforms. FeedFlow handles format conversion, attribute mapping, and quality score optimization.
+
+<Columns cols={2}>
+  <Card title="Google Shopping" icon="search" href="https://feed-flow.app/integrations/google-shopping">
+    Automatic feed submission to Google Merchant Center.
+  </Card>
+  <Card title="Meta Ads" icon="facebook" href="https://feed-flow.app/integrations/meta-ads">
+    Optimized catalogs for Facebook and Instagram dynamic ads.
+  </Card>
+  <Card title="Pinterest Ads" icon="pin" href="https://feed-flow.app/integrations/pinterest">
+    Product pins and shopping ads feeds.
+  </Card>
+  <Card title="TikTok Ads" icon="video" href="https://feed-flow.app/integrations/tiktok">
+    Video shopping and product catalog feeds.
+  </Card>
+</Columns>
+
+## Setting Up an Integration
+
+Follow these steps to connect your e-commerce platform.
+
+<Steps>
+  <Step title="Log In to Dashboard" icon="log-in">
+    Visit `https://feed-flow.app/dashboard` and sign in.
+  </Step>
+  <Step title="Select Integration" icon="settings">
+    Navigate to the `Integrations` tab and choose your platform.
+  </Step>
+  <Step title="Authorize Access" icon="key">
+    Click `Connect` and authorize via OAuth. FeedFlow pulls your catalog automatically.
+  </Step>
+  <Step title="Map Attributes" icon="edit-3">
+    Review and map product attributes like title, price, and images.
+  </Step>
+  <Step title="Publish Feeds" icon="upload">
+    Enable channels. Feeds go live in under 5 minutes.
+  </Step>
+</Steps>
+
+## Publishing to Ad Platforms
+
+Use tabs to see platform-specific setup.
+
+<Tabs>
+  <Tab title="Google Shopping" icon="search">
+    After connecting, FeedFlow generates a Google Merchant Center feed URL.
+
+    ```
+    https://feed-flow.app/feeds/google/your-store.xml
+    ```
+
+    Submit this URL in Google Merchant Center under `Products > Feeds`.
+  </Tab>
+  <Tab title="Meta Ads" icon="facebook">
+    Create a catalog in Meta Business Manager and upload the FeedFlow CSV or XML feed.
+  </Tab>
+  <Tab title="Pinterest" icon="pin">
+    Verify your Pinterest Business account and add the product feed URL in Ads Manager.
+  </Tab>
+  <Tab title="TikTok" icon="video">
+    In TikTok Ads Manager, go to `Assets > Product Catalog` and import the FeedFlow feed.
+  </Tab>
+</Tabs>
+
+## Handling Product Updates via Webhooks
+
+FeedFlow supports webhooks for real-time updates from your e-commerce platform. Configure a webhook endpoint in your store settings to push changes to FeedFlow.
+
+<CodeGroup tabs="Nuvemshop,Shopify">
+  ```javascript
+  // Webhook payload example
+  {
+    "event": "product.updated",
+    "data": {
+      "id": "prod_123",
+      "title": "Wireless Headphones",
+      "price": 99.99,
+      "stock": 50,
+      "images": ["https://store.com/img/headphones.jpg"]
+    }
+  }
+  ```
+  ```javascript
+  // FeedFlow webhook endpoint
+  POST https://api.feed-flow.app/v1/webhooks/products
+  Headers: Authorization: Bearer YOUR_API_KEY
+  ```
+</CodeGroup>
+
+```mermaid
+graph LR
+    A[E-commerce Store] -->|Webhook: Product Update| B[FeedFlow API]
+    B --> C[Optimization Engine]
+    C --> D[Ad Platforms]
+    D -->|Updated Feeds| E[Google Shopping<br/>Meta Ads<br/>Pinterest<br/>TikTok]
+```
+
+<Callout kind="tip">
+  Test webhooks in the FeedFlow dashboard under `Developers > Webhooks`. Use `YOUR_API_KEY` from your account settings.
+</Callout>
+
+<Expandable title="Advanced Webhook Configuration">
+  Customize webhook handling with filters for specific events like `product.created` or `inventory.changed`.
+
+  <ParamField header="Authorization" param-type="string" required="true">
+    Bearer token for authentication.
+  </ParamField>
+
+  <ParamField body="event" param-type="string" required="true">
+    Event type: `product.updated`, `product.deleted`.
+  </ParamField>
+</Expandable>
