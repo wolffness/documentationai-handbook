@@ -22,94 +22,38 @@
             "group": "Início",
             "icon": "rocket",
             "pages": [
-              {
-                "title": "O que é o FeedFlow",
-                "path": "introduction",
-                "icon": "home"
-              },
-              {
-                "title": "Como o FeedFlow funciona",
-                "path": "core-concepts",
-                "icon": "workflow"
-              },
-              {
-                "title": "Quick Start",
-                "path": "quickstart",
-                "icon": "zap"
-              }
+              { "title": "O que é o FeedFlow", "path": "introduction", "icon": "home" },
+              { "title": "Como o FeedFlow funciona", "path": "core-concepts", "icon": "workflow" },
+              { "title": "Quick Start", "path": "quickstart", "icon": "zap" }
             ]
           },
           {
             "group": "Conectar sua loja",
             "icon": "plug",
             "pages": [
-              {
-                "title": "Conectar sua loja",
-                "path": "integrations",
-                "icon": "plug"
-              },
-              {
-                "title": "Nuvemshop",
-                "path": "integrations/nuvemshop",
-                "icon": "shopping-bag"
-              }
+              { "title": "Conectar sua loja", "path": "integrations", "icon": "plug" },
+              { "title": "Nuvemshop", "path": "integrations/nuvemshop", "icon": "shopping-bag" }
             ]
           },
           {
             "group": "Feeds e qualidade",
             "icon": "sliders",
             "pages": [
-              {
-                "title": "Visão geral",
-                "path": "features",
-                "icon": "layout-dashboard"
-              },
-              {
-                "title": "Visão geral dos feeds",
-                "path": "features/feeds",
-                "icon": "file-text"
-              },
-              {
-                "title": "Filtros",
-                "path": "features/filters",
-                "icon": "filter"
-              },
-              {
-                "title": "Custom Labels",
-                "path": "features/custom-labels",
-                "icon": "tags"
-              },
-              {
-                "title": "Compliance e Quality Score",
-                "path": "features/compliance",
-                "icon": "shield-check"
-              },
-              {
-                "title": "Categorias Google",
-                "path": "features/google-categories",
-                "icon": "list-tree"
-              },
-              {
-                "title": "Monitoramento de Plataformas",
-                "path": "features/platform-monitoring",
-                "icon": "activity"
-              },
-              {
-                "title": "Title Builder",
-                "path": "features/title-builder",
-                "icon": "type"
-              }
+              { "title": "Visão geral", "path": "features", "icon": "layout-dashboard" },
+              { "title": "Visão geral dos feeds", "path": "features/feeds", "icon": "file-text" },
+              { "title": "Filtros", "path": "features/filters", "icon": "filter" },
+              { "title": "Custom Labels", "path": "features/custom-labels", "icon": "tags" },
+              { "title": "Compliance e Quality Score", "path": "features/compliance", "icon": "shield-check" },
+              { "title": "Categorias Google", "path": "features/google-categories", "icon": "list-tree" },
+              { "title": "Monitoramento de Plataformas", "path": "features/platform-monitoring", "icon": "activity" },
+              { "title": "Title Builder", "path": "features/title-builder", "icon": "type" }
             ]
           },
           {
             "group": "Beta e próximos módulos",
             "icon": "beaker",
             "pages": [
-              {
-                "title": "Marketplaces (beta)",
-                "path": "beta/marketplaces",
-                "icon": "store"
-              }
+              { "title": "Marketplaces (beta)", "path": "beta/marketplaces", "icon": "store" }
             ]
           }
         ]
@@ -118,25 +62,14 @@
         "tab": "Central de Ajuda",
         "icon": "help-circle",
         "pages": [
-          {
-            "title": "Central de Ajuda",
-            "path": "help-center",
-            "icon": "home"
-          },
-          {
-            "title": "Como pedir ajuda",
-            "path": "help-center/como-pedir-ajuda",
-            "icon": "message-square"
-          },
+          { "title": "Central de Ajuda", "path": "help-center", "icon": "home" },
+          { "title": "Como pedir ajuda", "path": "help-center/como-pedir-ajuda", "icon": "message-square" },
           {
             "group": "FAQ",
             "icon": "help-circle",
             "expandable": false,
             "pages": [
-              {
-                "title": "Como conectar minha loja",
-                "path": "help-center/faq/como-integrar-loja"
-              }
+              { "title": "Como conectar minha loja", "path": "help-center/faq/como-integrar-loja" }
             ]
           },
           {
@@ -144,10 +77,7 @@
             "icon": "alert-triangle",
             "expandable": false,
             "pages": [
-              {
-                "title": "Produtos não aparecem",
-                "path": "help-center/troubleshooting/produtos-nao-aparecem"
-              }
+              { "title": "Produtos não aparecem", "path": "help-center/troubleshooting/produtos-nao-aparecem" }
             ]
           },
           {
@@ -155,10 +85,12 @@
             "icon": "book-open",
             "expandable": false,
             "pages": [
-              {
-                "title": "Guias para clientes",
-                "path": "help-center/guides/publicar-produto"
-              }
+              { "title": "Guias para clientes", "path": "help-center/guides/publicar-produto" },
+              { "title": "Black Friday", "path": "help-center/guides/black-friday" },
+              { "title": "Títulos para Google Shopping", "path": "help-center/guides/google-titles" },
+              { "title": "Como melhorar a qualidade do feed", "path": "help-center/guides/optimize-feed-quality" },
+              { "title": "Segmentação por preço", "path": "help-center/guides/price-segmentation" },
+              { "title": "Integrações e alertas operacionais", "path": "help-center/guides/slack-integration" }
             ]
           }
         ]
@@ -167,11 +99,7 @@
         "tab": "Novidades",
         "icon": "clock",
         "pages": [
-          {
-            "title": "Changelog",
-            "path": "changelog",
-            "icon": "history"
-          }
+          { "title": "Changelog", "path": "changelog", "icon": "history" }
         ]
       }
     ]
