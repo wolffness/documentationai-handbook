@@ -1,152 +1,71 @@
 ---
-title: Integrations with E-commerce and Ad Platforms
-description: Connect FeedFlow to various e-commerce platforms and advertising channels for seamless product distribution.
+title: Conectar sua loja
+description: Entenda como o FeedFlow se conecta à sua loja, o que ele importa e por que a sincronização é a base operacional do produto.
 ---
 
-## Overview
+## Nuvemshop como origem dos dados
 
-FeedFlow integrates with popular e-commerce platforms and advertising channels to automate your product catalog distribution. You connect your store once, and FeedFlow optimizes and publishes feeds to Google Shopping, Meta Ads, Pinterest Ads, and TikTok Ads.
+Hoje, a base operacional principal do FeedFlow continua em **Nuvemshop**.
 
-<Callout kind="info">
-  All integrations are no-code. Simply authorize via OAuth or API key in your FeedFlow dashboard at `https://feed-flow.app/dashboard`.
-</Callout>
+O FeedFlow se conecta à sua loja para importar o catálogo e transformá-lo em uma base mais utilizável para canais como Meta Ads, Google Shopping, TikTok Ads e Pinterest.
 
-## E-commerce Integrations
+## O que acontece quando você conecta a loja
 
-Connect your store to pull product data automatically. FeedFlow currently supports Nuvemshop with more platforms coming soon.
+Depois da autorização, o FeedFlow passa a ler os dados principais da operação, como:
 
-<Columns cols={3}>
-  <Card title="Nuvemshop" icon="shopping-bag" href="https://feed-flow.app/integrations/nuvemshop">
-    Sync products, variations, prices, and inventory from Nuvemshop.
-  </Card>
-  <Card title="Loja Integrada" icon="package" href="https://feed-flow.app/integrations/loja-integrada">
-    Coming soon. Full catalog sync including images and attributes.
-  </Card>
-  <Card title="Tray" icon="shopping-cart" href="https://feed-flow.app/integrations/tray">
-    Coming soon. Real-time inventory updates.
-  </Card>
-  <Card title="VTEX" icon="store" href="https://feed-flow.app/integrations/vtex">
-    Coming soon. Advanced SKU mapping.
-  </Card>
-  <Card title="Shopify" icon="github" href="https://feed-flow.app/integrations/shopify">
-    Coming soon. App integration via Shopify App Store.
-  </Card>
-  <Card title="WooCommerce" icon="wordpress" href="https://feed-flow.app/integrations/woocommerce">
-    Coming soon. Plugin-based sync.
-  </Card>
-</Columns>
+- produtos;
+- variações;
+- categorias;
+- imagens;
+- preços;
+- estoque;
+- marca e outros campos relevantes do catálogo.
 
-## Advertising Platform Integrations
+Isso cria a base sobre a qual o FeedFlow consegue:
 
-Publish optimized feeds directly to ad platforms. FeedFlow handles format conversion, attribute mapping, and quality score optimization.
+- gerar feeds;
+- aplicar filtros;
+- montar custom labels;
+- analisar qualidade do catálogo.
 
-<Columns cols={2}>
-  <Card title="Google Shopping" icon="search" href="https://feed-flow.app/integrations/google-shopping">
-    Automatic feed submission to Google Merchant Center.
-  </Card>
-  <Card title="Meta Ads" icon="facebook" href="https://feed-flow.app/integrations/meta-ads">
-    Optimized catalogs for Facebook and Instagram dynamic ads.
-  </Card>
-  <Card title="Pinterest Ads" icon="pin" href="https://feed-flow.app/integrations/pinterest">
-    Product pins and shopping ads feeds.
-  </Card>
-  <Card title="TikTok Ads" icon="video" href="https://feed-flow.app/integrations/tiktok">
-    Video shopping and product catalog feeds.
-  </Card>
-</Columns>
+## O que o FeedFlow importa da Nuvemshop
 
-## Setting Up an Integration
+Na prática, a integração puxa:
 
-Follow these steps to connect your e-commerce platform.
+- **Produtos** — nome, descrição, preço, preço promocional, SKU, código de barras quando existir;
+- **Variações** — tamanhos, cores e estoque por variação;
+- **Categorias** — estrutura hierárquica do catálogo;
+- **Imagens** — imagem principal e adicionais.
 
-<Steps>
-  <Step title="Log In to Dashboard" icon="log-in">
-    Visit `https://feed-flow.app/dashboard` and sign in.
-  </Step>
-  <Step title="Select Integration" icon="settings">
-    Navigate to the `Integrations` tab and choose your platform.
-  </Step>
-  <Step title="Authorize Access" icon="key">
-    Click `Connect` and authorize via OAuth. FeedFlow pulls your catalog automatically.
-  </Step>
-  <Step title="Map Attributes" icon="edit-3">
-    Review and map product attributes like title, price, and images.
-  </Step>
-  <Step title="Publish Feeds" icon="upload">
-    Enable channels. Feeds go live in under 5 minutes.
-  </Step>
-</Steps>
+## Exemplo do mundo real
 
-## Publishing to Ad Platforms
+Se uma loja de moda trabalha com:
 
-Use tabs to see platform-specific setup.
+- vestido em 4 cores;
+- 5 tamanhos;
+- variações de estoque diferentes por combinação,
 
-<Tabs>
-  <Tab title="Google Shopping" icon="search">
-    After connecting, FeedFlow generates a Google Merchant Center feed URL.
+é essa estrutura da Nuvemshop que o FeedFlow usa para decidir o que entra no feed e como isso será segmentado depois.
 
-    ```
-    https://feed-flow.app/feeds/google/your-store.xml
-    ```
+## O que a integração não faz
 
-    Submit this URL in Google Merchant Center under `Products > Feeds`.
-  </Tab>
-  <Tab title="Meta Ads" icon="facebook">
-    Create a catalog in Meta Business Manager and upload the FeedFlow CSV or XML feed.
-  </Tab>
-  <Tab title="Pinterest" icon="pin">
-    Verify your Pinterest Business account and add the product feed URL in Ads Manager.
-  </Tab>
-  <Tab title="TikTok" icon="video">
-    In TikTok Ads Manager, go to `Assets > Product Catalog` and import the FeedFlow feed.
-  </Tab>
-</Tabs>
+Conectar a Nuvemshop não significa que o FeedFlow vai sair alterando sua loja.
 
-## Handling Product Updates via Webhooks
+O papel da integração é:
 
-FeedFlow supports webhooks for real-time updates from your e-commerce platform. Configure a webhook endpoint in your store settings to push changes to FeedFlow.
+- ler o catálogo;
+- sincronizar mudanças;
+- e usar isso como base para organizar melhor os dados que vão para os canais externos.
 
-<CodeGroup tabs="Nuvemshop,Shopify">
-  ```javascript
-  // Webhook payload example
-  {
-    "event": "product.updated",
-    "data": {
-      "id": "prod_123",
-      "title": "Wireless Headphones",
-      "price": 99.99,
-      "stock": 50,
-      "images": ["https://store.com/img/headphones.jpg"]
-    }
-  }
-  ```
-  ```javascript
-  // FeedFlow webhook endpoint
-  POST https://api.feed-flow.app/v1/webhooks/products
-  Headers: Authorization: Bearer YOUR_API_KEY
-  ```
-</CodeGroup>
+## Como a sincronização deve ser entendida
 
-```mermaid
-graph LR
-    A[E-commerce Store] -->|Webhook: Product Update| B[FeedFlow API]
-    B --> C[Optimization Engine]
-    C --> D[Ad Platforms]
-    D -->|Updated Feeds| E[Google Shopping<br/>Meta Ads<br/>Pinterest<br/>TikTok]
-```
+A integração ideal precisa ser confiável em dois níveis:
 
-<Callout kind="tip">
-  Test webhooks in the FeedFlow dashboard under `Developers > Webhooks`. Use `YOUR_API_KEY` from your account settings.
-</Callout>
+1. atualização rápida quando a loja muda;
+2. rede de segurança para evitar divergência ao longo do tempo.
 
-<Expandable title="Advanced Webhook Configuration">
-  Customize webhook handling with filters for specific events like `product.created` or `inventory.changed`.
+## Outras plataformas
 
-  <ParamField header="Authorization" param-type="string" required="true">
-    Bearer token for authentication.
-  </ParamField>
+Além de Nuvemshop, o FeedFlow está evoluindo a pesquisa e a expansão para outras plataformas de origem.
 
-  <ParamField body="event" param-type="string" required="true">
-    Event type: `product.updated`, `product.deleted`.
-  </ParamField>
-</Expandable>
+Hoje, a recomendação é tratar a Nuvemshop como a base real do produto e acompanhar as próximas integrações como expansão planejada.

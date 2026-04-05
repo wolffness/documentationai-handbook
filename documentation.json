@@ -2,55 +2,49 @@
   "name": "FeedFlow",
   "colors": {
     "light": {
-      "brand": "#b47c04",
-      "heading": "undefined",
-      "text": "undefined"
+      "brand": "#b37800",
+      "heading": "#1f1a14",
+      "text": "#3f372f"
     },
     "dark": {
       "brand": "#F7C355",
-      "heading": "undefined",
-      "text": "undefined"
+      "heading": "#f8f3ea",
+      "text": "#e8dfd1"
     }
   },
   "navigation": {
     "tabs": [
       {
-        "tab": "Documentation",
+        "tab": "Documentação",
         "icon": "book",
         "groups": [
           {
-            "group": "Getting Started",
+            "group": "Início",
             "icon": "rocket",
             "pages": [
               {
-                "title": "Introduction",
+                "title": "O que é o FeedFlow",
                 "path": "introduction",
                 "icon": "home"
               },
               {
-                "title": "Quickstart",
+                "title": "Quick Start",
                 "path": "quickstart",
                 "icon": "zap"
               }
             ]
           },
           {
-            "group": "Core Concepts",
-            "icon": "file-text",
+            "group": "Produto",
+            "icon": "layers",
             "pages": [
               {
-                "title": "Features",
+                "title": "Feeds, filtros e qualidade",
                 "path": "features",
-                "icon": "layers"
-              }
-            ]
-          },
-          {
-            "group": "Advanced",
-            "icon": "folder",
-            "pages": [
+                "icon": "sliders"
+              },
               {
-                "title": "Integrations",
+                "title": "Conectar sua loja",
                 "path": "integrations",
                 "icon": "plug"
               }
@@ -59,32 +53,21 @@
         ]
       },
       {
-        "tab": "API Reference",
-        "icon": "code",
-        "groups": [
-          {
-            "group": "Endpoints",
-            "openapi": "api-reference/openapi.yaml",
-            "pages": []
-          }
-        ]
-      },
-      {
-        "tab": "Help Center",
+        "tab": "Central de Ajuda",
         "icon": "help-circle",
         "pages": [
           {
-            "title": "Help Center",
+            "title": "Central de Ajuda",
             "path": "help-center",
             "icon": "home"
           },
           {
-            "group": "FAQs",
+            "group": "FAQ",
             "icon": "help-circle",
             "expandable": false,
             "pages": [
               {
-                "title": "Como Integrar Loja",
+                "title": "Como conectar minha loja",
                 "path": "help-center/faq/como-integrar-loja"
               }
             ]
@@ -95,18 +78,18 @@
             "expandable": false,
             "pages": [
               {
-                "title": "Produtos Não Aparecem",
+                "title": "Produtos não aparecem",
                 "path": "help-center/troubleshooting/produtos-nao-aparecem"
               }
             ]
           },
           {
-            "group": "Guides",
+            "group": "Guias Práticos",
             "icon": "book-open",
             "expandable": false,
             "pages": [
               {
-                "title": "Publicar Produto",
+                "title": "Guias para clientes",
                 "path": "help-center/guides/publicar-produto"
               }
             ]
@@ -114,11 +97,11 @@
         ]
       },
       {
-        "tab": "Changelog",
+        "tab": "Novidades",
         "icon": "clock",
         "pages": [
           {
-            "title": "Release History",
+            "title": "Changelog",
             "path": "changelog",
             "icon": "history"
           }

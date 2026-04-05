@@ -1,25 +1,44 @@
 ---
-title: Produtos não aparecem no canal
-description: Resolva problemas de sincronização de produtos no FeedFlow.
+title: Produtos não aparecem
+description: Use esta checagem rápida para identificar se o problema está na conexão, na origem dos dados, nas regras ou no próprio canal.
 ---
 
-## Sintomas
-- Produtos não são exibidos nas vitrines/canais
-- Nova integração concluída, mas sem produtos
+## Quando esse sintoma aparece
 
-## Possíveis causas
-- Falha na importação
-- Produtos sem estoque
-- Integração pendente
+Essa página ajuda quando:
 
-## Solução rápida
-<Steps>
-  <Step title="Verifique importação">
-    ````bash
-    Vá em "Produtos" no painel FeedFlow e clique em "Sincronizar".
-    ````
-  </Step>
-  <Step title="Cheque estoque e status">
-    Garanta que os produtos estejam ativos e com estoque disponível na loja.
-  </Step>
-</Steps>
+- produtos não entraram no FeedFlow;
+- o catálogo parece menor do que deveria;
+- um item existe na loja, mas não aparece no feed;
+- ou o canal parece não refletir o catálogo esperado.
+
+## Perguntas que vale responder primeiro
+
+1. a loja continua conectada?
+2. o produto está correto na origem?
+3. a sincronização já teve tempo de refletir a mudança?
+4. existe algum filtro explicando o comportamento?
+5. o canal realmente está consumindo o feed?
+
+## Causas comuns
+
+As causas mais frequentes costumam ser:
+
+- conexão perdida ou incompleta;
+- produto ainda não refletido na sincronização;
+- regra de filtro removendo o item;
+- expectativa de atualização mais rápida do que o fluxo real;
+- problema no destino, e não na origem.
+
+## Próxima ação útil
+
+Antes de assumir erro estrutural, faça esta leitura:
+
+- confirme a conexão da loja;
+- confirme o estado do produto na origem;
+- revise filtros e recortes aplicados;
+- confira se o canal está lendo a URL correta.
+
+<Callout kind="tip">
+Muitas vezes o problema não é “o produto sumiu”. O problema é que ele foi excluído por uma regra legítima, ainda não foi sincronizado, ou o canal ainda não refez a leitura do feed.
+</Callout>

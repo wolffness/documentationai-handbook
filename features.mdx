@@ -1,140 +1,90 @@
 ---
-title: Core Features of FeedFlow
-description: Explore FeedFlow's essential tools for optimizing and distributing product catalogs across ad platforms.
+title: Feeds, filtros e qualidade
+description: Veja como o FeedFlow organiza o catálogo de saída com feeds, filtros, custom labels e leitura de qualidade.
 ---
 
-## Overview
+## A lógica do produto
 
-FeedFlow provides powerful tools to streamline your product feed management. You connect your e-commerce platform once, and FeedFlow handles optimization, categorization, and distribution to multiple ad channels like Google Shopping, Meta Ads, Pinterest, and TikTok. Key features include multi-categorization, feed optimization with title editing, automated quality score enhancements, and an intuitive visual interface.
+O FeedFlow funciona como uma camada entre o catálogo da sua loja e os canais onde esse catálogo precisa performar melhor.
 
-<Columns cols={2}>
-  <Card title="Multi-Categorization" icon="layers" href="#multi-categorization">
-    Assign products to multiple categories across platforms for better targeting.
-  </Card>
-  <Card title="Feed Optimization" icon="edit-3" href="#feed-optimization">
-    Automatically rewrite titles and attributes to boost performance.
-  </Card>
-  <Card title="Quality Score Automation" icon="trending-up" href="#quality-score">
-    Improve feed quality scores without manual intervention.
-  </Card>
-  <Card title="Visual Interface" icon="monitor" href="#visual-interface">
-    Configure everything through a drag-and-drop dashboard.
-  </Card>
-</Columns>
+A lógica é simples:
 
-## Multi-Categorization for Products
+1. sua loja continua sendo a origem dos dados;
+2. o FeedFlow lê esse catálogo;
+3. organiza, filtra e segmenta o que faz sentido;
+4. gera feeds mais úteis para canais externos.
 
-Multi-categorization lets you map products to different category trees for each platform. For example, a t-shirt can belong to `Clothing > Tops` for Google Shopping and `Fashion > Apparel` for Pinterest.
+## Feeds
 
-<Steps>
-  <Step title="Connect E-commerce" icon="shopping-cart">
-    Link your store via the dashboard at `https://dashboard.feed-flow.app/integrations`.
+Cada feed é uma forma de preparar o seu catálogo para um canal de anúncios específico.
 
-    <Callout kind="info">
-      Supported platforms include Nuvemshop, Shopify, and WooCommerce.
-    </Callout>
-  </Step>
-  <Step title="Assign Categories" icon="list">
-    Select products and drag them to platform-specific categories.
-  </Step>
-  <Step title="Validate Mapping" icon="check-circle">
-    Preview mappings to ensure accuracy before publishing.
-  </Step>
-</Steps>
+Isso importa porque o mesmo catálogo da loja nem sempre deve ser enviado do mesmo jeito para todos os destinos.
 
-```mermaid
-graph LR
-    A[E-commerce Store] --> B[FeedFlow Dashboard]
-    B --> C[Google Categories]
-    B --> D[Meta Categories]
-    B --> E[Pinterest Categories]
-    C --> F[Publish Feed]
-    D --> F
-    E --> F
-```
+### Exemplo do mundo real
 
-## Feed Optimization and Title Editing
+Uma loja de moda pode querer:
 
-Optimize product titles and descriptions to match platform guidelines. FeedFlow uses rules to append keywords like brand or material, improving click-through rates.
+- no **Meta Ads**, anunciar um catálogo mais amplo, com foco em descoberta e remarketing;
+- no **Google Shopping**, priorizar produtos com preço mais competitivo e estoque melhor;
+- no **Pinterest**, destacar itens mais visuais, editoriais ou de coleção.
 
-<Tabs>
-  <Tab title="Before Optimization" icon="x-circle">
-    ```xml
-    <item>
-      <title>Blue T-Shirt</title>
-      <description>Cotton shirt</description>
-    </item>
-    ```
-  </Tab>
-  <Tab title="After Optimization" icon="check-circle">
-    ```xml
-    <item>
-      <title>Blue Cotton T-Shirt | Size M | BrandX</title>
-      <description>Comfortable 100% cotton blue t-shirt, perfect for casual wear.</description>
-    </item>
-    ```
-  </Tab>
-</Tabs>
+Ou seja: a base da loja é a mesma, mas o catálogo ideal por canal pode mudar.
 
-<CodeGroup tabs="Rule Config,JSON Rules">
-  ```javascript
-  // Dashboard rule example
-  const titleRule = {
-    append: ["{brand}", "{material}"],
-    maxLength: 150
-  };
-  ```
-  ```json
-  {
-    "rules": {
-      "title": {
-        "prepend": "{color}",
-        "append": ["{size}", "| Free Shipping"]
-      }
-    }
-  }
-  ```
-</CodeGroup>
+## Filtros
 
-## Automated Quality Score Improvements
+Os filtros ajudam sua loja a decidir **quais produtos e variações realmente devem entrar no feed**.
 
-FeedFlow monitors your feeds and automatically fixes common issues like missing attributes or disapprovals. Target scores above `90/100` effortlessly.
+Eles não apagam produtos da sua loja. Eles atuam na camada do feed, para manter no catálogo enviado apenas o que faz sentido.
 
-<Expandable title="How Automation Works" default-open="true">
-  FeedFlow scans feeds daily, identifies low-score products, and applies fixes like adding GTINs or images. You receive notifications via dashboard.
+### Exemplo do mundo real
 
-  | Issue | Fix Applied | Impact |
-  |-------|-------------|--------|
-  | Missing GTIN | Auto-generate from SKU | +15 points |
-  | Poor Titles | Keyword optimization | +20 points |
-  | Image Quality | Upscale & validate | +10 points |
-</Expandable>
+Uma loja pode criar regras como:
 
-<Callout kind="tip">
-  Enable auto-publish to keep feeds live with zero downtime during optimizations.
+- manter apenas produtos com `Grade Furada (%) < 40`;
+- manter apenas variações com `Estoque > 2`;
+- separar um recorte mais competitivo para Google Shopping.
+
+## Custom Labels
+
+As custom labels funcionam como etiquetas adicionais no feed para facilitar segmentação de campanhas.
+
+Elas ajudam a separar o catálogo por lógica comercial, como:
+
+- faixa de preço;
+- desconto;
+- estoque;
+- lançamentos;
+- coleção.
+
+## Compliance e Quality Score
+
+O objetivo do compliance não é apenas encontrar erro técnico.
+
+Ele existe para mostrar o que no seu catálogo pode:
+
+- impedir aprovação;
+- reduzir alcance;
+- ou diminuir a qualidade do feed que você está enviando.
+
+### O que bloqueia
+
+Exemplos:
+
+- produto sem imagem;
+- preço zerado;
+- título vazio;
+- GTIN/EAN inválido quando necessário.
+
+### O que reduz performance
+
+Exemplos:
+
+- descrição muito curta;
+- título genérico demais;
+- ausência de marca;
+- categoria pouco específica;
+- atributos importantes faltando.
+
+<Callout kind="info">
+O uso mais útil do Quality Score é ajudar a priorizar correções. Primeiro o que bloqueia, depois o que reduz performance, e por fim o que melhora consistência do catálogo.
 </Callout>
-
-## Visual Configuration Interface
-
-The drag-and-drop interface makes setup intuitive—no code required.
-
-<Steps>
-  <Step title="Access Dashboard" icon="monitor">
-    Log in at `https://dashboard.feed-flow.app`.
-  </Step>
-  <Step title="Build Rules Visually" icon="sliders">
-    Use the rule builder to set conditions like `{price > 50}` for premium tags.
-  </Step>
-  <Step title="Preview & Deploy" icon="eye">
-    Test changes on a staging feed before going live.
-  </Step>
-</Steps>
-
-<Columns cols={2}>
-  <Card title="Next: Quickstart" icon="book-open" href="/quickstart">
-    Set up your first feed in minutes.
-  </Card>
-  <Card title="API Reference" icon="code" href="/api-reference">
-    Advanced integrations for custom workflows.
-  </Card>
-</Columns>
