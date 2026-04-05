@@ -1,0 +1,188 @@
+---
+title: Filtros
+description: "Use filtros para decidir quais produtos e variações realmente merecem entrar no feed e proteger a qualidade do catálogo."
+---
+
+Os filtros do FeedFlow ajudam sua loja a decidir **quais produtos e variações realmente devem entrar no feed**.
+
+Essa é uma das partes mais importantes do produto, porque um catálogo bruto quase sempre mistura:
+
+- produtos que valem a pena anunciar;
+- produtos que ainda estão “ok” na loja, mas fracos para campanha;
+- e produtos que podem até atrapalhar a performance quando entram no feed sem critério.
+
+## O que os filtros fazem
+
+No FeedFlow, os filtros não apagam produtos da sua loja.
+
+Eles atuam na camada do feed, ou seja:
+
+- ajudam a manter no catálogo enviado apenas o que faz sentido;
+- e deixam fora o que não deveria estar em campanhas naquele momento.
+
+## Como pensar em filtros do jeito certo
+
+A pergunta principal não é:
+
+- “o que quero remover?”
+
+A pergunta melhor é:
+
+- “o que precisa ser verdade para um produto merecer entrar no feed?”
+
+Essa lógica torna a operação mais clara e mais segura.
+
+## Como uma regra funciona
+
+Cada regra combina 3 partes:
+
+- **campo**
+- **operador**
+- **valor**
+
+## Exemplo simples
+
+- Campo: `Estoque (variação)`
+- Operador: `>`
+- Valor: `10`
+
+Resultado:
+
+- manter no feed apenas variações com mais de 10 unidades em estoque.
+
+## Exemplos do mundo real
+
+### Loja de moda com grade quebrada
+
+Uma loja pode ter produtos bonitos, mas com várias combinações de tamanho e cor já esgotadas.
+
+Nesse caso, faz sentido criar regras como:
+
+- manter apenas produtos com `Grade Furada (%) < 40`
+- e manter apenas variações com `Estoque > 2`
+
+Assim, a campanha não fica puxando catálogo cheio de peças que parecem disponíveis, mas já estão quase inviáveis.
+
+### Loja com ticket muito misturado
+
+Se a loja trabalha com produtos de R$ 39 até R$ 499, faz sentido filtrar por faixa de preço dependendo da campanha.
+
+Exemplo:
+
+- para uma campanha mais agressiva, manter produtos com `Preço Efetivo entre 79 e 199`
+
+### Loja com coleção promocional
+
+Uma operação pode preferir manter no feed principal só produtos com estoque melhor e usar outra estratégia para itens mais agressivos em desconto.
+
+Nesse caso, os filtros ajudam a separar catálogo “forte” de catálogo “promocional”.
+
+## E / OU na prática
+
+Os conectores entre regras existem para refletir estratégia real.
+
+### Use `E` quando:
+
+o produto precisa atender a todas as condições.
+
+Exemplo:
+
+- `Estoque > 10`
+- **E**
+- `Preço Efetivo > 79`
+
+Isso cria um catálogo mais restrito e mais controlado.
+
+### Use `OU` quando:
+
+qualquer uma das condições já é suficiente.
+
+Exemplo:
+
+- `Marca = Nike`
+- **OU**
+- `Marca = Adidas`
+
+Isso amplia o conjunto elegível.
+
+## Os 3 níveis de filtros
+
+No FeedFlow, os filtros funcionam em três camadas:
+
+### 1. Global
+
+É a base da loja.
+
+Serve para definir a regra mais geral do catálogo.
+
+### 2. Por Categoria
+
+Sobrescreve o global para uma categoria específica.
+
+### Exemplo do mundo real
+
+Uma loja pode aceitar:
+
+- globalmente: `Estoque > 3`
+
+mas para a categoria `Batas`, exigir:
+
+- `Estoque > 10`
+
+porque essa categoria vende melhor com grade mais cheia.
+
+### 3. Por Feed
+
+É a camada mais específica.
+
+Cada plataforma pode ter uma lógica diferente.
+
+### Exemplo do mundo real
+
+Uma loja pode querer:
+
+- no **Meta Ads**, um catálogo mais amplo;
+- no **Google Shopping**, um catálogo mais competitivo;
+- no **Pinterest**, um recorte mais visual.
+
+Por isso, o nível por feed é tão importante.
+
+## Regra de prioridade
+
+Quando houver conflito, o nível mais específico vence:
+
+**Feed > Categoria > Global**
+
+Isso evita ambiguidade e deixa a lógica previsível.
+
+## Como saber se os filtros estão ajudando
+
+O melhor sinal não é apenas “menos produtos no feed”.
+
+Os filtros estão ajudando quando:
+
+- o catálogo fica mais coerente com a estratégia;
+- produtos fracos deixam de ser anunciados;
+- a campanha passa a trabalhar com itens mais consistentes;
+- a equipe entende claramente por que um produto entra ou sai.
+
+## O que muda na prática
+
+Quando usados bem, os filtros ajudam a:
+
+- proteger margem;
+- proteger estoque;
+- melhorar qualidade do catálogo;
+- e evitar campanhas gastando verba com itens que não estão prontos para performar.
+
+## Quando começar simples
+
+Se sua loja ainda está começando, não tente construir um sistema super complexo no primeiro dia.
+
+Comece com 2 ou 3 critérios fortes, como:
+
+- estoque mínimo;
+- faixa de preço;
+- grade furada.
+
+Depois, refine conforme entender melhor o comportamento do catálogo.

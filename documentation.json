@@ -28,6 +28,11 @@
                 "icon": "home"
               },
               {
+                "title": "Como o FeedFlow funciona",
+                "path": "core-concepts",
+                "icon": "workflow"
+              },
+              {
                 "title": "Quick Start",
                 "path": "quickstart",
                 "icon": "zap"
@@ -35,18 +40,75 @@
             ]
           },
           {
-            "group": "Produto",
-            "icon": "layers",
+            "group": "Conectar sua loja",
+            "icon": "plug",
             "pages": [
-              {
-                "title": "Feeds, filtros e qualidade",
-                "path": "features",
-                "icon": "sliders"
-              },
               {
                 "title": "Conectar sua loja",
                 "path": "integrations",
                 "icon": "plug"
+              },
+              {
+                "title": "Nuvemshop",
+                "path": "integrations/nuvemshop",
+                "icon": "shopping-bag"
+              }
+            ]
+          },
+          {
+            "group": "Feeds e qualidade",
+            "icon": "sliders",
+            "pages": [
+              {
+                "title": "Visão geral",
+                "path": "features",
+                "icon": "layout-dashboard"
+              },
+              {
+                "title": "Visão geral dos feeds",
+                "path": "features/feeds",
+                "icon": "file-text"
+              },
+              {
+                "title": "Filtros",
+                "path": "features/filters",
+                "icon": "filter"
+              },
+              {
+                "title": "Custom Labels",
+                "path": "features/custom-labels",
+                "icon": "tags"
+              },
+              {
+                "title": "Compliance e Quality Score",
+                "path": "features/compliance",
+                "icon": "shield-check"
+              },
+              {
+                "title": "Categorias Google",
+                "path": "features/google-categories",
+                "icon": "list-tree"
+              },
+              {
+                "title": "Monitoramento de Plataformas",
+                "path": "features/platform-monitoring",
+                "icon": "activity"
+              },
+              {
+                "title": "Title Builder",
+                "path": "features/title-builder",
+                "icon": "type"
+              }
+            ]
+          },
+          {
+            "group": "Beta e próximos módulos",
+            "icon": "beaker",
+            "pages": [
+              {
+                "title": "Marketplaces (beta)",
+                "path": "beta/marketplaces",
+                "icon": "store"
               }
             ]
           }
@@ -60,6 +122,11 @@
             "title": "Central de Ajuda",
             "path": "help-center",
             "icon": "home"
+          },
+          {
+            "title": "Como pedir ajuda",
+            "path": "help-center/como-pedir-ajuda",
+            "icon": "message-square"
           },
           {
             "group": "FAQ",
